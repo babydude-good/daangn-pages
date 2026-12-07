@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>명리 인생길라잡이 | 무료 1차 풀이 · 2027 신년운세 · 고급 사주 PDF</title>
+  <meta name="description" content="방문·전화 없이 비대면 채팅으로 보는 2027 신년운세 사주. 생년월일시만 보내면 올해 핵심 흐름 3~4줄을 무료로 먼저 풀어드리고, 990원 핵심 맛보기부터 100페이지급 정통 명리학 PDF 리포트까지 이어집니다." />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1e1b18;
+      --muted: #6b635b;
+      --accent: #ff6f0f; /* 당근 오렌지 */
+      --accent-dark: #e55e04;
+      --gold: #b8860b;
+      --border: #ece6de;
+      --soft: #fff4ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; padding-bottom: 88px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 16px; letter-spacing: -0.3px; }
+    .brand span { color: var(--accent); }
+    .topbar-note { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+
+    section { padding: 20px 16px; }
+    .hero {
+      background: linear-gradient(160deg, #241b15 0%, #3c291e 100%);
+      color: #fff; padding: 28px 18px; border-radius: 0 0 24px 24px;
+    }
+    .badge {
+      display: inline-block; background: rgba(255,111,15,0.22); color: #ffb37e;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 24px; line-height: 1.32; font-weight: 800; margin-bottom: 10px; }
+    .hero p { font-size: 14px; color: #e5dcd4; margin-bottom: 18px; }
+    .hero-cta {
+      display: block; width: 100%; text-align: center; background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 16px; padding: 14px; border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+    }
+
+    h2.sec-title { font-size: 19px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.3px; }
+    .sub-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .price-grid { display: grid; gap: 10px; }
+    .price-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      position: relative; cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .price-card.featured { border-color: var(--accent); background: var(--soft); }
+    .price-card.free { border-color: #2f9e44; background: #f2fbf4; }
+    .price-card.free .cost { color: #237a35; }
+    .price-card.free .tag { background: #2f9e44; }
+    .price-card .tag {
+      position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff;
+    }
+    .price-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 4px; padding-right: 64px; }
+    .price-card .cost { font-size: 18px; font-weight: 900; color: var(--accent-dark); margin-bottom: 4px; }
+    .price-card .cost del { font-size: 13px; color: #9c948c; font-weight: 500; margin-left: 6px; }
+    .price-card p { font-size: 12.5px; color: var(--muted); }
+
+    .card-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #d9d1c7; border-radius: 10px;
+      font-size: 14px; background: #fff; color: var(--ink);
+    }
+    .radio-row { display: flex; gap: 8px; }
+    .radio-pill {
+      flex: 1; text-align: center; padding: 10px; border: 1px solid #d9d1c7; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer; background: #fff;
+    }
+    .radio-pill input { display: none; }
+    .radio-pill.selected { border-color: var(--accent); background: var(--soft); color: var(--accent-dark); }
+
+    .bank-box {
+      background: #fff9f3; border: 1.5px dashed var(--accent); border-radius: 14px; padding: 16px; margin-top: 12px;
+    }
+    .bank-note { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 8px; }
+    .submit-btn {
+      width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 12px;
+      padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .faq-q { font-weight: 700; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; }
+    .faq-a { font-size: 13px; color: var(--muted); margin-top: 6px; display: none; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* 결과 뷰어 & 모바일 고화질 JPG (상품별 5단) */
+    .hidden { display: none !important; }
+    #view-result { --tier-accent: #e55e04; --tier-soft: #fff4ec; --tier-line: rgba(255,111,15,0.35); }
+    .tier-badge {
+      display: inline-block; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: var(--tier-soft); color: var(--tier-accent); border: 1px solid var(--tier-line);
+      margin-bottom: 10px;
+    }
+    .people-box { display: flex; align-items: stretch; gap: 8px; margin-bottom: 14px; }
+    .people-box .person {
+      flex: 1; min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
+    .people-box .p-role { font-size: 11px; font-weight: 800; color: var(--tier-accent); margin-bottom: 4px; }
+    .people-box .p-name { font-size: 15px; font-weight: 800; word-break: break-all; }
+    .people-box .p-birth { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; word-break: break-all; }
+    .people-box .heart { display: flex; align-items: center; font-size: 18px; }
+
+    .canvas-wrap {
+      background: #eee7de; border-radius: 16px; padding: 12px; text-align: center; margin-bottom: 14px;
+    }
+    canvas#summaryCanvas {
+      width: 100%; max-width: 420px; height: auto; border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12); background: #fff;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-row.single { grid-template-columns: 1fr; }
+    .btn-sec {
+      display: inline-block; text-align: center; padding: 13px 10px; border-radius: 12px;
+      font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-orange { background: var(--accent); color: #fff; }
+
+    .tier-bottom { margin-top: 16px; background: var(--tier-soft); border: 1.5px solid var(--tier-line); }
+    .tier-box-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .tier-box-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.65; }
+    .tier-box-desc b { color: var(--ink); }
+    .tier-link-btn {
+      display: block; width: 100%; text-align: center; background: #fff; border: 1px solid var(--tier-line);
+      color: var(--tier-accent); font-weight: 800; font-size: 13.5px; padding: 11px;
+      border-radius: 11px; margin-top: 8px; cursor: pointer; font-family: inherit;
+    }
+    .tier-note { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+    .sticky-bottom {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      background: rgba(255,255,255,0.95); border-top: 1px solid var(--border);
+      padding: 10px 16px; display: flex; justify-content: center;
+    }
+    .sticky-bottom button {
+      max-width: 508px; width: 100%; background: var(--accent); color: #fff;
+      border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+      background: rgba(30,27,24,0.92); color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 50; display: none;
+    }
+
+    /* 당근 앱 자동 연결이 안 될 때 뜨는 안내 시트 */
+    .chat-fallback {
+      position: fixed; inset: 0; z-index: 60; display: none;
+      background: rgba(20,16,12,0.45); align-items: flex-end; justify-content: center;
+    }
+    .chat-fallback.show { display: flex; }
+    .chat-sheet {
+      width: 100%; max-width: 540px; background: #fff; border-radius: 20px 20px 0 0;
+      padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center;
+      box-shadow: 0 -8px 30px rgba(0,0,0,0.15);
+    }
+    .chat-sheet-title { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+    .chat-sheet-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+    .chat-sheet-desc b { color: var(--ink); }
+    .chat-sheet-link { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
+    .chat-sheet-close { margin-top: 10px; background: none; border: none; color: var(--muted); font-size: 13px; padding: 8px; cursor: pointer; }
+    .chat-sheet-paste { display: none; margin: -8px 0 16px; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+    .submit-hint { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.55; text-align: center; }
+    .submit-hint b { color: var(--accent-dark); }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">🥕 <span>인생길라잡이</span> 사주</div>
+  <div class="topbar-note">무료 1차 풀이 · 2027 신년운세</div>
+</div>
+
+<div class="wrap">
+  <!-- 1. 고객 신청 & 입금 안내 뷰 -->
+  <div id="view-apply">
+    <div class="hero">
+      <div class="badge">🆓 무료 1차 풀이 · 단골 50% 특가</div>
+      <h1>사주는 내 인생의 날씨 예보,<br/>2027년 흐름을 미리 확인하세요</h1>
+      <p>방문·전화 없이 비대면 채팅으로! 생년월일시만 보내면 올해 핵심 흐름 3~4줄은 무료로 먼저 봐 드리고, 990원 핵심 맛보기부터 100페이지급 정통 명리학 PDF 리포트까지 맞춤으로 풀어드립니다.</p>
+      <button class="hero-cta" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">🆓 무료 1차 풀이 신청하기</button>
+    </div>
+
+    <section>
+      <h2 class="sec-title">상품 구성 (무료 맛보기 → 단골 50% 할인가)</h2>
+      <p class="sub-desc">원하시는 상품을 탭하면 아래 신청 폼에 자동으로 선택됩니다.</p>
+      <div class="price-grid">
+        <div class="price-card free" onclick="selectPlan('무료 1차 맛보기 풀이 (0원)')">
+          <span class="tag">무료</span>
+          <h3>🆓 무료 1차 맛보기 풀이</h3>
+          <div class="cost">0원 · 핵심 3~4줄</div>
+          <p>생년월일시 기준 올해 가장 중요한 핵심 흐름 3~4줄을 당근 채팅으로 무료로 먼저 풀어드립니다.</p>
+        </div>
+        <div class="price-card" onclick="selectPlan('990원 원포인트 체험 리포트')">
+          <h3>🌱 [입문] 1분 핵심 사주 맛보기</h3>
+          <div class="cost">990원</div>
+          <p>무료 1차 풀이 후, 올해 꼭 챙겨야 할 핵심 조언 3가지를 고화질 모바일 카드로 받아보세요.</p>
+        </div>
+        <div class="price-card" onclick="selectPlan('2027 신년운세 / 연애운 테마 (22,800원)')">
+          <h3>📅 2027 신년운세 · 연애운 테마</h3>
+          <div class="cost">22,800원 <del>45,000원</del></div>
+          <p>2027년 월별 흐름 + 재물/직장/연애 중 집중 분석 리포트 (약 40페이지 PDF)</p>
+        </div>
+        <div class="price-card featured" onclick="selectPlan('1인 고급종합 사주팔자 분석 (32,800원)')">
+          <span class="tag">10명 중 9명 선택</span>
+          <h3>👑 1인 고급종합 사주팔자 분석</h3>
+          <div class="cost">32,800원 <del>65,000원</del></div>
+          <p>평생 사주 원국 + 2027 신년운세 + 10년 대운 + 맞춤 질문 3가지 포함 (100페이지급 PDF)</p>
+        </div>
+        <div class="price-card" onclick="selectPlan('2인 고급 프리미엄 + 궁합 무료 (59,800원)')">
+          <span class="tag">궁합 무료</span>
+          <h3>💞 2인 고급 프리미엄 + 궁합 무료</h3>
+          <div class="cost">59,800원 <del>120,000원</del></div>
+          <p>연인·배우자·가족 2인 고급종합 PDF 2부 + 두 분의 궁합 심층 분석 무료 제공</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apply-form-sec">
+      <h2 class="sec-title">간편 신청 및 입금 안내</h2>
+      <div class="card-box">
+        <form id="sajuForm" onsubmit="handleApplySubmit(event)">
+          <div class="field">
+            <label>상품 선택 *</label>
+            <select id="planSelect" required onchange="updateBankAmount()">
+              <option value="무료 1차 맛보기 풀이 (0원)" data-price="0원 (무료)">🆓 무료 1차 맛보기 풀이 (0원)</option>
+              <option value="990원 원포인트 체험 리포트" data-price="990원">🌱 990원 원포인트 체험 리포트</option>
+              <option value="2027 신년운세 / 연애운 테마 (22,800원)" data-price="22,800원">📅 2027 신년운세 / 연애운 테마 (22,800원)</option>
+              <option value="1인 고급종합 사주팔자 분석 (32,800원)" data-price="32,800원">👑 1인 고급종합 사주팔자 분석 (32,800원)</option>
+              <option value="2인 고급 프리미엄 + 궁합 무료 (59,800원)" data-price="59,800원">💞 2인 고급 프리미엄 + 궁합 무료 (59,800원)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>성별 *</label>
+            <div class="radio-row">
+              <label class="radio-pill selected" onclick="pickPill(this, 'gender')"><input type="radio" name="gender" value="여성" checked />여성</label>
+              <label class="radio-pill" onclick="pickPill(this, 'gender')"><input type="radio" name="gender" value="남성" />남성</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>이름 (또는 당근 닉네임) *</label>
+            <input type="text" id="custName" placeholder="예: 김당근 (입금자명과 동일하면 빨라요)" required />
+          </div>
+
+          <div class="field">
+            <label>생년월일 & 양력/음력 *</label>
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <input type="date" id="birthDate" required style="flex:1.4;" />
+              <select id="calType" style="flex:1;">
+                <option value="양력">양력</option>
+                <option value="음력">음력</option>
+                <option value="음력(윤달)">음력(윤달)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>태어난 시간 (시주)</label>
+            <select id="birthTime">
+              <option value="모름 (오시 기준)">모름 / 정확히 기억 안 남</option>
+              <option value="자시 (23:30~01:29)">자시 (23:30~01:29)</option>
+              <option value="축시 (01:30~03:29)">축시 (01:30~03:29)</option>
+              <option value="인시 (03:30~05:29)">인시 (03:30~05:29)</option>
+              <option value="묘시 (05:30~07:29)">묘시 (05:30~07:29)</option>
+              <option value="진시 (07:30~09:29)">진시 (07:30~09:29)</option>
+              <option value="사시 (09:30~11:29)">사시 (09:30~11:29)</option>
+              <option value="오시 (11:30~13:29)">오시 (11:30~13:29)</option>
+              <option value="미시 (13:30~15:29)">미시 (13:30~15:29)</option>
+              <option value="신시 (15:30~17:29)">신시 (15:30~17:29)</option>
+              <option value="유시 (17:30~19:29)">유시 (17:30~19:29)</option>
+              <option value="술시 (19:30~21:29)">술시 (19:30~21:29)</option>
+              <option value="해시 (21:30~23:29)">해시 (21:30~23:29)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>가장 궁금한 고민 분야 & 질문</label>
+            <textarea id="custQuestion" rows="3" placeholder="예: 내년 이직 타이밍과 재물운, 연애/결혼 흐름이 궁금합니다."></textarea>
+          </div>
+
+          <!-- 입금 안내 -->
+          <div class="bank-box">
+            <div style="font-size:13px; font-weight:800; color:var(--accent-dark);"><span id="bankIcon">🆓</span> <span id="bankTitle">무료 신청 안내</span> (<span id="bankAmountLabel"></span><span id="bankAmount">0원 · 입금 불필요 · 무료 체험</span>)</div>
+            <div class="bank-note hidden" id="bankNotePaid">
+              입금 계좌는 <b>신청서를 보내주신 뒤 당근 채팅에서</b> 안내드려요. 신청 내용을 확인한 다음 금액과 계좌를 함께 보내드립니다.<br />
+              입금하신 뒤 <b>입금자명</b>을 채팅에 남겨주시면 확인 즉시 작업해서 보내드려요.
+            </div>
+            <div class="bank-note" id="bankNoteFree">
+              🆓 <b>무료 1차 맛보기 풀이는 입금이 필요 없어요.</b> 신청 내용을 보내주시면 당근 채팅으로 올해 핵심 흐름 3~4줄을 먼저 풀어드립니다.<br />
+              더 자세한 PDF 리포트를 원하시면 그때 금액과 계좌를 함께 안내드릴게요.
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">신청 내역 복사하고 당근 채팅 열기 💬</button>
+          <p class="submit-hint">누르면 신청 내용이 자동으로 복사되고 당근 앱이 열려요. 프로필의 <b>[채팅]</b>을 누른 뒤 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="card-box">
+        <div class="faq-item open" onclick="this.classList.toggle('open')">
+          <div class="faq-q">Q. 무료 1차 맛보기 풀이는 정말 무료인가요? <span>▾</span></div>
+          <div class="faq-a">네, <b>0원</b>입니다. 아래 신청 폼에서 <b>🆓 무료 1차 맛보기 풀이</b>를 고르고 생년월일시를 보내주시면 <b>입금 없이</b> 당근 채팅으로 올해 가장 중요한 핵심 흐름 3~4줄을 먼저 풀어드려요.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">Q. 당근 채팅으로 PDF를 어떻게 받나요? <span>▾</span></div>
+          <div class="faq-a">당근 채팅에는 PDF 파일이 직접 첨부되지 않기 때문에, 모바일에서 바로 저장하시는 <b>고화질 요약 JPG 이미지</b>와 <b>비공개 PDF 전용 링크</b>를 함께 보내드립니다.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">Q. 태어난 시간을 몰라도 괜찮나요? <span>▾</span></div>
+          <div class="faq-a">네, 괜찮습니다! 모름을 선택하시면 정오(오시) 기준으로 보완하여 년·월·일주 중심으로 정확하게 풀어드립니다.</div>
+        </div>
+        <div class="faq-item" onclick="this.classList.toggle('open')">
+          <div class="faq-q">Q. 990원 체험 후 고급으로 업그레이드 가능한가요? <span>▾</span></div>
+          <div class="faq-a">네! 990원 원포인트 카드를 받아보신 뒤 심층 PDF로 업그레이드하시면 결제하셨던 990원은 차액에서 빼드립니다.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. 고객용 결과 수령 뷰 (비공개 링크로만 열림 · 5단 상품별로 화면 구성이 달라짐) -->
+  <div id="view-result" class="hidden">
+    <section>
+      <span class="tier-badge" id="resultTierBadge">🆓 무료 1차 맛보기</span>
+      <h2 class="sec-title" id="resultTitle">📜 고객님 맞춤 사주 분석 결과</h2>
+      <p class="sub-desc" id="resultDesc">당근 채팅에는 PDF가 올라가지 않아 전용 페이지로 전달드립니다.</p>
+
+      <div class="people-box hidden" id="peopleBox">
+        <div class="person">
+          <div class="p-role">1인 · 고객</div>
+          <div class="p-name" id="p1Name">-</div>
+          <div class="p-birth" id="p1Birth"></div>
+        </div>
+        <div class="heart">💞</div>
+        <div class="person">
+          <div class="p-role">2인 · 상대방</div>
+          <div class="p-name" id="p2Name">-</div>
+          <div class="p-birth" id="p2Birth"></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="summaryCanvas" width="1080" height="1440" aria-label="사주 핵심 요약 카드"></canvas>
+      </div>
+
+      <div class="btn-row" id="resultBtnRow">
+        <button class="btn-sec btn-dark" onclick="downloadJpg()">📱 고화질 JPG 저장</button>
+        <a id="privatePdfLink" href="#" target="_blank" rel="noopener" class="btn-sec btn-orange">📄 비공개 PDF 열기</a>
+      </div>
+      <div class="sub-desc hidden" id="pdfFallbackNote" style="text-align:center;margin-top:8px;"></div>
+
+      <div class="card-box tier-bottom" id="tierBottomBox"></div>
+    </section>
+  </div>
+</div>
+
+<div class="sticky-bottom" id="stickyBar">
+  <button onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">무료 1차 풀이 · 단골 50% 특가 신청하기</button>
+</div>
+
+<!-- 당근 앱 자동 연결 실패 시 안내 -->
+<div class="chat-fallback" id="chatFallback" role="dialog" aria-modal="true" aria-labelledby="chatFallbackTitle">
+  <div class="chat-sheet">
+    <div class="chat-sheet-title" id="chatFallbackTitle">💬 당근 채팅으로 이동할까요?</div>
+    <p class="chat-sheet-desc">
+      당근 앱이 자동으로 열리지 않았어요. 아래 버튼을 누르면 <b>운명과 사주 연구소</b> 프로필로 이동해요.<br />
+      프로필의 <b>[채팅]</b> 버튼을 누르면 대화창이 열립니다.
+    </p>
+    <p class="chat-sheet-paste" id="chatFallbackPaste">복사된 신청 문구는 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
+    <button type="button" class="submit-btn" onclick="openDaangnChat()">💬 당근 앱에서 채팅 열기</button>
+    <a class="chat-sheet-link" href="https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/" target="_blank" rel="noopener">앱이 없다면? 당근 프로필 페이지 열기 →</a>
+    <button type="button" class="chat-sheet-close" onclick="closeChatFallback()">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+  }
+
+  /* =====================================================================
+     당근 채팅 바로 열기
+     - 앱: 당근 앱 딥링크(비즈프로필 화면 → [채팅] 버튼)
+     - 앱이 없거나 자동 전환이 막히면 안내 시트로 웹 프로필까지 안내
+     ===================================================================== */
+  const DAANGN = {
+    /* 2026-12-06 확인: 당근 비즈프로필 '운명과 사주 연구소' (ba 4253150 / lp 20273809) */
+    appUrl: 'karrot://minikarrot/router?remote=https%3A%2F%2Fbizprofile.karrotwebview.com%2Flocal_profiles%2F20273809%2Fhome%3Freferrer%3Dweb%26tab%3DHOME&navbar=false&scrollable=false',
+    webUrl: 'https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/'
+  };
+
+  function showChatFallback() {
+    const el = document.getElementById('chatFallback');
+    if (el) el.classList.add('show');
+  }
+
+  function closeChatFallback() {
+    const el = document.getElementById('chatFallback');
+    if (el) el.classList.remove('show');
+  }
+
+  /* 앱을 열어보고, 1.8초 안에 앱으로 넘어가지 않으면 안내 시트를 띄운다.
+     copied=true 이면 방금 신청 문구를 복사한 경우라 안내 문구가 달라진다. */
+  function openDaangnChat(copied) {
+    closeChatFallback();
+    var isCopied = copied === true;
+    var title = document.getElementById('chatFallbackTitle');
+    if (title) { title.textContent = isCopied ? '✅ 신청 내용이 복사됐어요' : '💬 당근 채팅으로 이동할까요?'; }
+    const pasteNote = document.getElementById('chatFallbackPaste');
+    if (pasteNote) { pasteNote.style.display = isCopied ? 'block' : 'none'; }
+    /* PC 브라우저에서는 앱 스킴을 열 수 없으니 안내 시트만 보여준다. */
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    if (!isMobile) { showChatFallback(); return; }
+    let left = false;
+    const onLeave = () => { left = true; };
+    document.addEventListener('visibilitychange', onLeave);
+    window.addEventListener('pagehide', onLeave, { once: true });
+    showToast(isCopied ? '신청 내용은 복사됐어요! 당근 앱으로 이동합니다.' : '당근 앱으로 이동합니다.');
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onLeave);
+      if (left || document.hidden) return;   // 앱이 열림
+      showChatFallback();                    // 앱이 없거나 차단됨
+    }, 1800);
+    try { window.location.href = DAANGN.appUrl; } catch (e) { showChatFallback(); }
+  }
+
+  function copyText(text, msg) {
+    const done = () => { if (msg) showToast(msg); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  /* =====================================================================
+     5단 상품 설정 — 카드 렌더링 필드
+     ===================================================================== */
+  const TIERS = {
+    'free': {
+      badge: '🆓 무료 1차 맛보기',
+      resultTitle: () => '🆓 무료 1차 맛보기 풀이',
+      resultDesc: () => '생년월일시 기준 올해 가장 중요한 핵심 흐름 3~4줄을 정리했어요. 고화질 카드로 저장해 두시고, 더 자세한 풀이가 필요하시면 아래에서 이어서 볼 수 있어요.',
+      pdfNote: () => '지금은 무료 핵심 카드만 전달드렸어요. 더 자세한 풀이는 아래에서 이어서 확인하실 수 있어요.',
+      bottom: (d) => `
+        <div class="tier-box-title">🌱 지금 흐름을 조금 더 구체적으로 볼까요?</div>
+        <p class="tier-box-desc">방금 보신 3~4줄은 큰 줄기만 담은 내용이에요. <b>990원 원포인트 체험</b>으로 올해 꼭 챙길 조언 3가지를 받아보시거나, <b>1인 고급종합 PDF(100p급 · 32,800원)</b>로 10년 대운과 2027년 월별 흐름까지 한 번에 보실 수 있어요.</p>
+        <button class="submit-btn" onclick="goToPlan('990')">🌱 990원 원포인트 체험 신청하기</button>
+        <button class="tier-link-btn" onclick="goToPlan('32800')">👑 1인 고급종합 PDF(32,800원) 보기 →</button>
+      `,
+      /* ---- 카드 렌더링 필드 ---- */
+      chip: '0원 무료', chipInk: '#0f2a1a',
+      accent: '#5fd48c', accentLight: '#8fe8ad', labelColor: '#2f9e44',
+      accentSoft: '#eaf9ef',
+      bgFrom: '#12251b', bgTo: '#1f3a2a',
+      eyebrow: () => '무료 1차 맛보기 · 핵심 흐름 요약',
+      cardTitle: (d) => `${d.name} 님의 사주 풀이`,
+      metaLines: (d) => [d.birth || '생년월일시 기준'],
+      cardLabel: () => '올해 핵심 흐름 3~4줄',
+      footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 무료 핵심 3~4줄 · 더 자세한 풀이는 당근 채팅으로'
+    },
+
+    '990': {
+      badge: '🌱 990원 원포인트 리포트',
+      resultTitle: () => '🌱 990원 원포인트 체험 리포트',
+      resultDesc: () => '올해 꼭 챙길 조언 3가지를 모바일 카드로 정리했어요. 고화질 JPG로 바로 저장하실 수 있어요.',
+      pdfNote: () => '비공개 PDF는 1인 고급종합으로 업그레이드하실 때 보내드려요. 지금은 원포인트 카드만 전달드렸습니다.',
+      bottom: (d) => `
+        <div class="tier-box-title">👑 이어서 100p급 고급종합으로 보시겠어요?</div>
+        <p class="tier-box-desc">지금 보신 조언 3가지에 이어, <b>1인 고급종합 PDF(32,800원)</b>에는 평생 사주 원국 + 2027년 월별 흐름 + 10년 대운 + 맞춤 질문 3가지가 모두 담겨 있어요. <b>이미 결제하신 990원은 차액에서 빼드려 31,810원</b>입니다.</p>
+        <button class="submit-btn" onclick="goToPlan('32800')">👑 990원 차감 후 고급종합(31,810원) 신청하기</button>
+      `,
+      chip: '990원', chipInk: '#0b2622',
+      accent: '#6fd8c8', accentLight: '#95ecdd', labelColor: '#0f8f7a',
+      accentSoft: '#e9faf6',
+      bgFrom: '#122427', bgTo: '#1d3a3d',
+      eyebrow: () => '990원 원포인트 체험 리포트',
+      cardTitle: (d) => `${d.name} 님의 사주 풀이`,
+      metaLines: (d) => [d.birth || '생년월일시 기준'],
+      cardLabel: () => '올해 꼭 챙길 조언 3가지',
+      footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 990원 원포인트 체험 · 더 깊은 풀이는 당근 채팅으로'
+    },
+
+    '22800': {
+      badge: '📅 2027 신년운세 · 테마',
+      resultTitle: (d) => `📅 ${d.theme || '2027 신년운세'} 리포트`,
+      resultDesc: (d) => `신청하신 ${d.theme || '2027 신년운세'} 기준으로 정리한 리포트예요. 고화질 카드로 핵심을 보시고, 비공개 PDF에서 전체 내용을 확인하세요.`,
+      pdfNote: () => '비공개 PDF 링크는 당근 채팅으로 함께 보내드렸어요.',
+      bottom: (d) => `
+        <div class="tier-box-title">📄 ${esc(d.theme || '2027 신년운세')} 리포트는 비공개 PDF로 전달드렸어요</div>
+        <p class="tier-box-desc">위 <b>비공개 PDF 열기</b> 버튼에서 바로 저장하실 수 있어요. 더 깊이 보시려면 <b>1인 고급종합(100p급 · 32,800원)</b>도 이어서 볼 수 있고, 이미 결제하신 22,800원은 차액(10,000원)에서 빼드려요.</p>
+        <button class="tier-link-btn" onclick="goToPlan('32800')">👑 1인 고급종합으로 업그레이드 →</button>
+      `,
+      chip: '22,800원', chipInk: '#101c2c',
+      accent: '#8fb8f5', accentLight: '#aecdfa', labelColor: '#2563b8',
+      accentSoft: '#edf3fe',
+      bgFrom: '#111c2c', bgTo: '#1e3352',
+      eyebrow: (d) => `${d.theme || '2027 신년운세'} 테마 리포트`,
+      cardTitle: (d) => `${d.name} 님의 사주 풀이`,
+      metaLines: (d) => [d.birth || '생년월일시 기준'],
+      cardLabel: (d) => `${d.theme || '2027 신년운세'} 핵심 요약`,
+      footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 상세 내용은 비공개 PDF 링크에서 확인하세요'
+    },
+
+    '32800': {
+      badge: '👑 1인 고급종합 사주분석',
+      resultTitle: () => '👑 1인 고급종합 사주분석 결과',
+      resultDesc: () => '평생 사주 원국 + 2027 신년운세 + 10년 대운을 100p급 PDF로 정리했어요. 고화질 카드로 핵심을 보시고, 비공개 PDF에서 전체 내용을 확인하세요.',
+      pdfNote: () => '비공개 PDF 링크는 당근 채팅으로 함께 보내드렸어요.',
+      bottom: (d) => `
+        <div class="tier-box-title">💬 마지막까지 챙겨드릴게요</div>
+        <p class="tier-box-desc">위 PDF는 평생 소장하실 수 있어요. 추가로 궁금한 점은 <b>당근 채팅으로 편하게 물어보세요.</b> 보내주신 사주 원국 기준으로 바로 확인해서 답변드릴게요. 소중한 인연으로 이어지길 바랍니다 🥕</p>
+      `,
+      chip: '32,800원', chipInk: '#2a1405',
+      accent: '#ffb37e', accentLight: '#ffc79c', labelColor: '#e05e05',
+      accentSoft: '#fff4ec',
+      bgFrom: '#231914', bgTo: '#3b281d',
+      eyebrow: () => '1인 고급종합 · 100p 정통 명리 리포트',
+      cardTitle: (d) => `${d.name} 님의 사주 풀이`,
+      metaLines: (d) => [d.birth || '생년월일시 기준'],
+      cardLabel: () => '100p급 핵심 한 줄 요약',
+      footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 상세 내용은 비공개 PDF 링크에서 확인하세요'
+    },
+
+    '59800': {
+      badge: '💞 2인 고급 + 궁합 무료',
+      resultTitle: () => '💞 2인 고급 + 궁합 무료 리포트',
+      resultDesc: () => '두 분 각 100p급 PDF 2부와 궁합 심층 분석을 함께 전달드려요. 아래 카드와 PDF에서 두 분의 흐름을 확인하세요.',
+      pdfNote: () => '비공개 PDF 링크는 당근 채팅으로 함께 보내드렸어요.',
+      bottom: (d) => `
+        <div class="tier-box-title">💞 두 분의 리포트, 마지막까지 챙겨드릴게요</div>
+        <p class="tier-box-desc"><b>${esc(d.name)} 님 · ${esc(d.p2name)} 님</b> 각 100p급 PDF 2부와 궁합 심층 분석을 위 PDF 버튼에서 저장하실 수 있어요. 추가로 궁금한 점은 <b>당근 채팅으로 편하게 물어보세요.</b></p>
+      `,
+      chip: '59,800원', chipInk: '#2c0d1a',
+      accent: '#f5a0c2', accentLight: '#ffb8d2', labelColor: '#c9316b',
+      accentSoft: '#fdeff5',
+      bgFrom: '#2a1420', bgTo: '#44212f',
+      eyebrow: () => '2인 고급 + 궁합 무료 리포트',
+      cardTitle: (d) => `${d.name} ♥ ${d.p2name} 궁합 풀이`,
+      metaLines: (d) => [
+        `① ${d.name} · ${d.birth || '생년월일시 기준'}`,
+        `② ${d.p2name} · ${d.p2birth || '생년월일시 기준'}`
+      ],
+      cardLabel: () => '두 분의 궁합 핵심 한 줄',
+      footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 두 분 각 100p급 PDF 2부 · 상세 내용은 비공개 PDF 링크에서'
+    }
+  };
+
+  const PLAN_BY_TIER = {
+    'free': '무료 1차 맛보기 풀이 (0원)',
+    '990': '990원 원포인트 체험 리포트',
+    '22800': '2027 신년운세 / 연애운 테마 (22,800원)',
+    '32800': '1인 고급종합 사주팔자 분석 (32,800원)',
+    '59800': '2인 고급 프리미엄 + 궁합 무료 (59,800원)'
+  };
+
+  const TIER_ORDER = ['free', '990', '22800', '32800', '59800'];
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function switchView(name) {
+    ['apply', 'result'].forEach(v => {
+      const el = document.getElementById('view-' + v);
+      if (el) el.classList.toggle('hidden', v !== name);
+    });
+    document.getElementById('stickyBar').classList.toggle('hidden', name !== 'apply');
+    window.scrollTo(0, 0);
+    if (name === 'result') renderResult();
+  }
+
+  function goToPlan(tierKey) {
+    switchView('apply');
+    const plan = PLAN_BY_TIER[tierKey];
+    if (plan) selectPlan(plan);
+  }
+
+  function selectPlan(val) {
+    const sel = document.getElementById('planSelect');
+    sel.value = val;
+    updateBankAmount();
+    document.getElementById('apply-form-sec').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function isFreePlan(value) {
+    return String(value || '').indexOf('0원 (무료') !== -1 || String(value || '').indexOf('무료 1차 맛보기') !== -1;
+  }
+
+  // 0원 무료 상품이면 입금 안내 대신 무료 신청 안내로 바꿔서, 유료 이체처럼 보이지 않게 한다.
+  function updateBankAmount() {
+    const sel = document.getElementById('planSelect');
+    const opt = sel.options[sel.selectedIndex];
+    const price = opt.getAttribute('data-price') || '32,800원';
+    const free = isFreePlan(opt.value) || price.indexOf('0원') === 0;
+    document.getElementById('bankIcon').textContent = free ? '🆓' : '💳';
+    document.getElementById('bankTitle').textContent = free ? '무료 신청 안내' : '입금 안내';
+    document.getElementById('bankAmountLabel').textContent = free ? '' : '입금 금액: ';
+    document.getElementById('bankAmount').textContent = free ? '0원 · 입금 불필요 · 무료 체험' : price;
+    document.getElementById('bankNotePaid').classList.toggle('hidden', free);
+    document.getElementById('bankNoteFree').classList.toggle('hidden', !free);
+  }
+
+  function pickPill(el) {
+    el.parentElement.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function handleApplySubmit(e) {
+    e.preventDefault();
+    const plan = document.getElementById('planSelect').value;
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const name = document.getElementById('custName').value.trim();
+    const birth = document.getElementById('birthDate').value;
+    const cal = document.getElementById('calType').value;
+    const time = document.getElementById('birthTime').value;
+    const q = document.getElementById('custQuestion').value.trim() || '전반적인 흐름이 궁금합니다.';
+    const free = isFreePlan(plan);
+    const nameLabel = free ? '성함' : '성함(입금자명)';
+    const closing = free
+      ? '무료 1차 맛보기 풀이 신청합니다! 입금은 하지 않아도 된다고 알고 있어요. 편하실 때 답변 부탁드려요 :)'
+      : '신청서 확인 부탁드립니다! 입금 계좌 안내 부탁드려요.';
+    const msg = `[사주 분석 신청]\n• 상품: ${plan}\n• ${nameLabel}: ${name} (${gender})\n• 생년월일: ${birth} (${cal})\n• 태어난 시간: ${time}\n• 궁금한 점: ${q}\n\n${closing}`;
+    /* 1) 신청 문구를 클립보드에 조용히 복사  2) 곧바로 당근 앱 채팅으로 이동 */
+    copyText(msg, '');
+    openDaangnChat(true);
+  }
+
+  /* ---------- 카드 그리기 ---------- */
+  function wrapLines(ctx, text, maxWidth) {
+    const paragraphs = String(text || '').split('\n');
+    const lines = [];
+    paragraphs.forEach(p => {
+      let line = '';
+      for (const ch of p) {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      lines.push('');
+    });
+    return lines;
+  }
+
+  function trimToWidth(ctx, text, maxWidth) {
+    let s = String(text || '');
+    if (ctx.measureText(s).width <= maxWidth) return s;
+    while (s.length > 0 && ctx.measureText(s + '…').width > maxWidth) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.arcTo(x + w, y, x + w, y + rr, rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+    ctx.lineTo(x + rr, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rr, rr);
+    ctx.lineTo(x, y + rr);
+    ctx.arcTo(x, y, x + rr, y, rr);
+    ctx.closePath();
+  }
+
+  function drawSajuCard(canvasId, data, tierKey) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const T = TIERS[tierKey] || TIERS.free;
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1440;
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, T.bgFrom);
+    grad.addColorStop(1, T.bgTo);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 우측 상단 상품 배지 */
+    const chipText = T.chip;
+    ctx.font = 'bold 26px sans-serif';
+    const chipW = ctx.measureText(chipText).width + 46;
+    const chipX = W - 72 - chipW, chipY = 74, chipH = 48;
+    ctx.fillStyle = T.accent;
+    roundRectPath(ctx, chipX, chipY, chipW, chipH, 24);
+    ctx.fill();
+    ctx.fillStyle = T.chipInk;
+    ctx.font = 'bold 25px sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(chipText, chipX + 23, chipY + chipH / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+
+    /* 좌측 상단 상품 문구 */
+    const eyebrow = T.eyebrow(data);
+    const eyMax = chipX - 72 - 24;
+    let eySize = 30;
+    ctx.font = 'bold ' + eySize + 'px sans-serif';
+    while (ctx.measureText(eyebrow).width > eyMax && eySize > 18) {
+      eySize -= 2;
+      ctx.font = 'bold ' + eySize + 'px sans-serif';
+    }
+    ctx.fillStyle = T.accentLight;
+    ctx.fillText(eyebrow, 72, 108);
+
+    /* 제목 (이름 / 2인 궁합) — 줄바꿈 계산 전에 폰트를 먼저 지정해야 폭이 맞는다 */
+    ctx.font = '900 58px sans-serif';
+    let titleLines = wrapLines(ctx, T.cardTitle(data), W - 144).filter(l => !!l);
+    if (titleLines.length > 2) titleLines = titleLines.slice(0, 2);
+    ctx.fillStyle = '#ffffff';
+    let ty = 186;
+    titleLines.forEach(l => {
+      ctx.fillText(trimToWidth(ctx, l, W - 144), 72, ty);
+      ty += 64;
+    });
+
+    /* 생년월일시 (2인 상품은 두 줄) */
+    const metas = T.metaLines(data);
+    const metaTop = 186 + (titleLines.length - 1) * 64 + 54;
+    ctx.font = '500 30px sans-serif';
+    ctx.fillStyle = '#e2d8ce';
+    metas.forEach((m, i) => {
+      if (m) ctx.fillText(trimToWidth(ctx, m, W - 144), 72, metaTop + i * 42);
+    });
+
+    /* 본문 카드 — 내용 높이를 계산해 카드 안에서 세로 가운데 정렬 */
+    const cardX = 56, cardW = W - 112;
+    const cardTop = metaTop + (metas.length - 1) * 42 + 50;
+    const cardBottom = H - 120;
+    const cardH = cardBottom - cardTop;
+    ctx.fillStyle = '#faf8f5';
+    roundRectPath(ctx, cardX, cardTop, cardW, cardH, 32);
+    ctx.fill();
+
+    ctx.font = '800 40px sans-serif';
+    const qLines = wrapLines(ctx, data.title, cardW - 96).filter(l => !!l).slice(0, 4);
+    ctx.font = '500 32px sans-serif';
+    const bodyLines = wrapLines(ctx, data.body, cardW - 96);
+    while (bodyLines.length && !bodyLines[bodyLines.length - 1]) bodyLines.pop();
+    const bCount = bodyLines.filter(l => !!l).length;
+    const bEmpty = bodyLines.length - bCount;
+    const tCount = Math.max(1, qLines.length);
+    const contentH = 136 + 54 * (tCount - 1) + 70 + 48 * Math.max(1, bCount) + 20 * bEmpty;
+    let top = cardTop + Math.max(56, Math.round((cardH - contentH - 40) / 2));
+    if (top + contentH > cardBottom - 24) top = cardTop + 56;
+
+    ctx.fillStyle = T.labelColor;
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText(trimToWidth(ctx, T.cardLabel(data), cardW - 96), 104, top + 76);
+
+    ctx.fillStyle = '#1e1b18';
+    ctx.font = '800 40px sans-serif';
+    let y = top + 136;
+    qLines.forEach(l => {
+      ctx.fillText(l, 104, y);
+      y += 54;
+    });
+
+    ctx.strokeStyle = '#e5ddd3';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(104, y + 10);
+    ctx.lineTo(W - 104, y + 10);
+    ctx.stroke();
+
+    y += 70;
+    const limit = cardBottom - 40;
+    ctx.fillStyle = '#2d2722';
+    ctx.font = '500 32px sans-serif';
+    bodyLines.forEach(l => {
+      if (y > limit) return;
+      if (!l) { y += 20; return; }
+      ctx.fillText(l, 104, y);
+      y += 48;
+    });
+
+    /* 하단 푸터 (상품별 문구 — 0원/990원은 PDF 안내 없음) · 한 줄에 맞게 자동 축소 */
+    const footerText = T.footer(data);
+    let fSize = 26;
+    ctx.font = '600 ' + fSize + 'px sans-serif';
+    while (ctx.measureText(footerText).width > W - 144 && fSize > 19) {
+      fSize -= 1;
+      ctx.font = '600 ' + fSize + 'px sans-serif';
+    }
+    ctx.fillStyle = '#e5dcd4';
+    ctx.fillText(trimToWidth(ctx, footerText, W - 144), 72, H - 56);
+  }
+
+  /* ---------- 결과 데이터 / 렌더 ---------- */
+  function hashParams() {
+    return new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  }
+
+  function getCurrentResultData() {
+    const hash = hashParams();
+    const tier = getTierKey(hash);
+    return {
+      tier,
+      name: hash.get('n') || '고객',
+      birth: hash.get('b') || '',
+      title: hash.get('t') || '',
+      body: hash.get('body') || '',
+      pdf: hash.get('pdf') || '',
+      theme: hash.get('theme') || '',
+      p2name: hash.get('p2n') || '상대방',
+      p2birth: hash.get('p2b') || ''
+    };
+  }
+
+  // tier 파라미터가 없으면(예전 링크) PDF 유무로 추정: PDF 있으면 32,800원, 없으면 무료
+  function getTierKey(hash) {
+    const t = hash.get('tier');
+    if (t && TIERS[t]) return t;
+    return hash.get('pdf') ? '32800' : 'free';
+  }
+
+  function hasResultHash() {
+    const hash = hashParams();
+    return hash.get('mode') === 'result' || hash.has('tier') || hash.has('n') || hash.has('pdf') || hash.has('t') || hash.has('body');
+  }
+
+  function renderResult() {
+    if (!hasResultHash()) return;
+    const d = getCurrentResultData();
+    const T = TIERS[d.tier];
+
+    const view = document.getElementById('view-result');
+    view.style.setProperty('--tier-accent', T.labelColor);
+    view.style.setProperty('--tier-soft', T.accentSoft);
+    view.style.setProperty('--tier-line', T.accent);
+
+    document.getElementById('resultTierBadge').textContent = T.badge;
+    document.getElementById('resultTitle').textContent = T.resultTitle(d);
+    document.getElementById('resultDesc').textContent = T.resultDesc(d);
+
+    // 2인 상품이면 두 사람 정보 박스
+    const peopleBox = document.getElementById('peopleBox');
+    const isTwo = d.tier === '59800';
+    peopleBox.classList.toggle('hidden', !isTwo);
+    if (isTwo) {
+      document.getElementById('p1Name').textContent = d.name;
+      document.getElementById('p1Birth').textContent = d.birth || '생년월일시 기준';
+      document.getElementById('p2Name').textContent = d.p2name;
+      document.getElementById('p2Birth').textContent = d.p2birth || '생년월일시 기준';
+    }
+
+    // PDF 버튼: PDF가 있는 상품(22,800 / 32,800 / 59,800)만 노출
+    const link = document.getElementById('privatePdfLink');
+    const row = document.getElementById('resultBtnRow');
+    const note = document.getElementById('pdfFallbackNote');
+    if (d.pdf) {
+      link.href = d.pdf;
+      link.classList.remove('hidden');
+      row.classList.remove('single');
+      note.classList.add('hidden');
+      note.textContent = '';
+    } else {
+      link.classList.add('hidden');
+      row.classList.add('single');
+      note.textContent = T.pdfNote(d);
+      note.classList.remove('hidden');
+    }
+
+    // 상품별 하단 안내 박스
+    document.getElementById('tierBottomBox').innerHTML = T.bottom(d);
+
+    drawSajuCard('summaryCanvas', d, d.tier);
+  }
+
+  function downloadJpg() {
+    const d = getCurrentResultData();
+    const canvas = document.getElementById('summaryCanvas');
+    const url = canvas.toDataURL('image/jpeg', 0.94);
+    const a = document.createElement('a');
+    const safe = String(d.name || 'saju').replace(/[^\w가-힣]+/g, '') || 'saju';
+    a.href = url;
+    a.download = `saju-${d.tier}-summary-${safe}-${Date.now()}.jpg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('모바일 고화질 JPG 이미지가 저장되었습니다.');
+  }
+
+  // 비공개 결과 링크(#mode=result&tier=...)로 들어온 경우에만 결과 뷰어를 연다.
+  function openResultIfLinked() {
+    if (!hasResultHash()) return;
+    renderResult();
+    switchView('result');
+  }
+
+  window.addEventListener('DOMContentLoaded', function () { updateBankAmount(); openResultIfLinked(); });
+  window.addEventListener('hashchange', openResultIfLinked);
+</script>
+</body>
+</html>
