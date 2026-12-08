@@ -195,14 +195,14 @@
   <!-- 1. 고객 신청 & 입금 안내 뷰 -->
   <div id="view-apply">
     <div class="hero">
-      <div class="badge">🆓 무료 1차 풀이 · 단골 50% 특가</div>
+      <div class="badge">🆓 무료 1차 풀이 · 단골 특가</div>
       <h1>사주는 내 인생의 날씨 예보,<br/>2027년 흐름을 미리 확인하세요</h1>
       <p>방문·전화 없이 비대면 채팅으로! 생년월일시만 보내면 올해 핵심 흐름 3~4줄은 무료로 먼저 봐 드리고, 990원 핵심 맛보기부터 100페이지급 정통 명리학 PDF 리포트까지 맞춤으로 풀어드립니다.</p>
       <button class="hero-cta" onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">🆓 무료 1차 풀이 신청하기</button>
     </div>
 
     <section>
-      <h2 class="sec-title">상품 구성 (무료 맛보기 → 단골 50% 할인가)</h2>
+      <h2 class="sec-title">상품 구성 (무료 맛보기 → 단골 특가)</h2>
       <p class="sub-desc">원하시는 상품을 탭하면 아래 신청 폼에 자동으로 선택됩니다.</p>
       <div class="price-grid">
         <div class="price-card free" onclick="selectPlan('무료 1차 맛보기 풀이 (0원)')">
@@ -216,21 +216,21 @@
           <div class="cost">990원</div>
           <p>무료 1차 풀이 후, 올해 꼭 챙겨야 할 핵심 조언 3가지를 고화질 모바일 카드로 받아보세요.</p>
         </div>
-        <div class="price-card" onclick="selectPlan('2027 신년운세 / 연애운 테마 (22,800원)')">
+        <div class="price-card" onclick="selectPlan('2027 신년운세 / 연애운 테마 (17,000원)')">
           <h3>📅 2027 신년운세 · 연애운 테마</h3>
-          <div class="cost">22,800원 <del>45,000원</del></div>
+          <div class="cost">17,000원 <del>45,000원</del></div>
           <p>2027년 월별 흐름 + 재물/직장/연애 중 집중 분석 리포트 (약 40페이지 PDF)</p>
         </div>
-        <div class="price-card featured" onclick="selectPlan('1인 고급종합 사주팔자 분석 (32,800원)')">
+        <div class="price-card featured" onclick="selectPlan('1인 고급종합 사주팔자 분석 (27,000원)')">
           <span class="tag">10명 중 9명 선택</span>
           <h3>👑 1인 고급종합 사주팔자 분석</h3>
-          <div class="cost">32,800원 <del>65,000원</del></div>
+          <div class="cost">27,000원 <del>65,000원</del></div>
           <p>평생 사주 원국 + 2027 신년운세 + 10년 대운 + 맞춤 질문 3가지 포함 (100페이지급 PDF)</p>
         </div>
-        <div class="price-card" onclick="selectPlan('2인 고급 프리미엄 + 궁합 무료 (59,800원)')">
+        <div class="price-card" onclick="selectPlan('2인 고급 프리미엄 + 궁합 무료 (52,000원)')">
           <span class="tag">궁합 무료</span>
           <h3>💞 2인 고급 프리미엄 + 궁합 무료</h3>
-          <div class="cost">59,800원 <del>120,000원</del></div>
+          <div class="cost">52,000원 <del>120,000원</del></div>
           <p>연인·배우자·가족 2인 고급종합 PDF 2부 + 두 분의 궁합 심층 분석 무료 제공</p>
         </div>
       </div>
@@ -245,9 +245,9 @@
             <select id="planSelect" required onchange="updateBankAmount()">
               <option value="무료 1차 맛보기 풀이 (0원)" data-price="0원 (무료)">🆓 무료 1차 맛보기 풀이 (0원)</option>
               <option value="990원 원포인트 체험 리포트" data-price="990원">🌱 990원 원포인트 체험 리포트</option>
-              <option value="2027 신년운세 / 연애운 테마 (22,800원)" data-price="22,800원">📅 2027 신년운세 / 연애운 테마 (22,800원)</option>
-              <option value="1인 고급종합 사주팔자 분석 (32,800원)" data-price="32,800원">👑 1인 고급종합 사주팔자 분석 (32,800원)</option>
-              <option value="2인 고급 프리미엄 + 궁합 무료 (59,800원)" data-price="59,800원">💞 2인 고급 프리미엄 + 궁합 무료 (59,800원)</option>
+              <option value="2027 신년운세 / 연애운 테마 (17,000원)" data-price="17,000원">📅 2027 신년운세 / 연애운 테마 (17,000원)</option>
+              <option value="1인 고급종합 사주팔자 분석 (27,000원)" data-price="27,000원">👑 1인 고급종합 사주팔자 분석 (27,000원)</option>
+              <option value="2인 고급 프리미엄 + 궁합 무료 (52,000원)" data-price="52,000원">💞 2인 고급 프리미엄 + 궁합 무료 (52,000원)</option>
             </select>
           </div>
 
@@ -379,7 +379,7 @@
 </div>
 
 <div class="sticky-bottom" id="stickyBar">
-  <button onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">무료 1차 풀이 · 단골 50% 특가 신청하기</button>
+  <button onclick="document.getElementById('apply-form-sec').scrollIntoView({behavior:'smooth'})">무료 1차 풀이 · 단골 특가 신청하기</button>
 </div>
 
 <!-- 당근 앱 자동 연결 실패 시 안내 -->
@@ -470,7 +470,7 @@
   }
 
   /* =====================================================================
-     5단 상품 설정 — 카드 렌더링 필드
+     5단 상품 설정 — 카드 렌더링 필드는 판매자 생성기(seller-generator.html)와 동일
      ===================================================================== */
   const TIERS = {
     'free': {
@@ -480,11 +480,11 @@
       pdfNote: () => '지금은 무료 핵심 카드만 전달드렸어요. 더 자세한 풀이는 아래에서 이어서 확인하실 수 있어요.',
       bottom: (d) => `
         <div class="tier-box-title">🌱 지금 흐름을 조금 더 구체적으로 볼까요?</div>
-        <p class="tier-box-desc">방금 보신 3~4줄은 큰 줄기만 담은 내용이에요. <b>990원 원포인트 체험</b>으로 올해 꼭 챙길 조언 3가지를 받아보시거나, <b>1인 고급종합 PDF(100p급 · 32,800원)</b>로 10년 대운과 2027년 월별 흐름까지 한 번에 보실 수 있어요.</p>
+        <p class="tier-box-desc">방금 보신 3~4줄은 큰 줄기만 담은 내용이에요. <b>990원 원포인트 체험</b>으로 올해 꼭 챙길 조언 3가지를 받아보시거나, <b>1인 고급종합 PDF(100p급 · 27,000원)</b>로 10년 대운과 2027년 월별 흐름까지 한 번에 보실 수 있어요.</p>
         <button class="submit-btn" onclick="goToPlan('990')">🌱 990원 원포인트 체험 신청하기</button>
-        <button class="tier-link-btn" onclick="goToPlan('32800')">👑 1인 고급종합 PDF(32,800원) 보기 →</button>
+        <button class="tier-link-btn" onclick="goToPlan('27000')">👑 1인 고급종합 PDF(27,000원) 보기 →</button>
       `,
-      /* ---- 카드 렌더링 필드 ---- */
+      /* ---- 카드 렌더링 필드 (seller-generator.html과 동일) ---- */
       chip: '0원 무료', chipInk: '#0f2a1a',
       accent: '#5fd48c', accentLight: '#8fe8ad', labelColor: '#2f9e44',
       accentSoft: '#eaf9ef',
@@ -503,8 +503,8 @@
       pdfNote: () => '비공개 PDF는 1인 고급종합으로 업그레이드하실 때 보내드려요. 지금은 원포인트 카드만 전달드렸습니다.',
       bottom: (d) => `
         <div class="tier-box-title">👑 이어서 100p급 고급종합으로 보시겠어요?</div>
-        <p class="tier-box-desc">지금 보신 조언 3가지에 이어, <b>1인 고급종합 PDF(32,800원)</b>에는 평생 사주 원국 + 2027년 월별 흐름 + 10년 대운 + 맞춤 질문 3가지가 모두 담겨 있어요. <b>이미 결제하신 990원은 차액에서 빼드려 31,810원</b>입니다.</p>
-        <button class="submit-btn" onclick="goToPlan('32800')">👑 990원 차감 후 고급종합(31,810원) 신청하기</button>
+        <p class="tier-box-desc">지금 보신 조언 3가지에 이어, <b>1인 고급종합 PDF(27,000원)</b>에는 평생 사주 원국 + 2027년 월별 흐름 + 10년 대운 + 맞춤 질문 3가지가 모두 담겨 있어요. <b>이미 결제하신 990원은 차액에서 빼드려 26,010원</b>입니다.</p>
+        <button class="submit-btn" onclick="goToPlan('27000')">👑 990원 차감 후 고급종합(26,010원) 신청하기</button>
       `,
       chip: '990원', chipInk: '#0b2622',
       accent: '#6fd8c8', accentLight: '#95ecdd', labelColor: '#0f8f7a',
@@ -517,17 +517,17 @@
       footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 990원 원포인트 체험 · 더 깊은 풀이는 당근 채팅으로'
     },
 
-    '22800': {
+    '17000': {
       badge: '📅 2027 신년운세 · 테마',
       resultTitle: (d) => `📅 ${d.theme || '2027 신년운세'} 리포트`,
       resultDesc: (d) => `신청하신 ${d.theme || '2027 신년운세'} 기준으로 정리한 리포트예요. 고화질 카드로 핵심을 보시고, 비공개 PDF에서 전체 내용을 확인하세요.`,
       pdfNote: () => '비공개 PDF 링크는 당근 채팅으로 함께 보내드렸어요.',
       bottom: (d) => `
         <div class="tier-box-title">📄 ${esc(d.theme || '2027 신년운세')} 리포트는 비공개 PDF로 전달드렸어요</div>
-        <p class="tier-box-desc">위 <b>비공개 PDF 열기</b> 버튼에서 바로 저장하실 수 있어요. 더 깊이 보시려면 <b>1인 고급종합(100p급 · 32,800원)</b>도 이어서 볼 수 있고, 이미 결제하신 22,800원은 차액(10,000원)에서 빼드려요.</p>
-        <button class="tier-link-btn" onclick="goToPlan('32800')">👑 1인 고급종합으로 업그레이드 →</button>
+        <p class="tier-box-desc">위 <b>비공개 PDF 열기</b> 버튼에서 바로 저장하실 수 있어요. 더 깊이 보시려면 <b>1인 고급종합(100p급 · 27,000원)</b>도 이어서 볼 수 있고, 이미 결제하신 17,000원은 차액(10,000원)에서 빼드려요.</p>
+        <button class="tier-link-btn" onclick="goToPlan('27000')">👑 1인 고급종합으로 업그레이드 →</button>
       `,
-      chip: '22,800원', chipInk: '#101c2c',
+      chip: '17,000원', chipInk: '#101c2c',
       accent: '#8fb8f5', accentLight: '#aecdfa', labelColor: '#2563b8',
       accentSoft: '#edf3fe',
       bgFrom: '#111c2c', bgTo: '#1e3352',
@@ -538,7 +538,7 @@
       footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 상세 내용은 비공개 PDF 링크에서 확인하세요'
     },
 
-    '32800': {
+    '27000': {
       badge: '👑 1인 고급종합 사주분석',
       resultTitle: () => '👑 1인 고급종합 사주분석 결과',
       resultDesc: () => '평생 사주 원국 + 2027 신년운세 + 10년 대운을 100p급 PDF로 정리했어요. 고화질 카드로 핵심을 보시고, 비공개 PDF에서 전체 내용을 확인하세요.',
@@ -547,7 +547,7 @@
         <div class="tier-box-title">💬 마지막까지 챙겨드릴게요</div>
         <p class="tier-box-desc">위 PDF는 평생 소장하실 수 있어요. 추가로 궁금한 점은 <b>당근 채팅으로 편하게 물어보세요.</b> 보내주신 사주 원국 기준으로 바로 확인해서 답변드릴게요. 소중한 인연으로 이어지길 바랍니다 🥕</p>
       `,
-      chip: '32,800원', chipInk: '#2a1405',
+      chip: '27,000원', chipInk: '#2a1405',
       accent: '#ffb37e', accentLight: '#ffc79c', labelColor: '#e05e05',
       accentSoft: '#fff4ec',
       bgFrom: '#231914', bgTo: '#3b281d',
@@ -558,7 +558,7 @@
       footer: () => '🥕 당근 비즈프로필 · 인생길라잡이 사주 | 상세 내용은 비공개 PDF 링크에서 확인하세요'
     },
 
-    '59800': {
+    '52000': {
       badge: '💞 2인 고급 + 궁합 무료',
       resultTitle: () => '💞 2인 고급 + 궁합 무료 리포트',
       resultDesc: () => '두 분 각 100p급 PDF 2부와 궁합 심층 분석을 함께 전달드려요. 아래 카드와 PDF에서 두 분의 흐름을 확인하세요.',
@@ -567,7 +567,7 @@
         <div class="tier-box-title">💞 두 분의 리포트, 마지막까지 챙겨드릴게요</div>
         <p class="tier-box-desc"><b>${esc(d.name)} 님 · ${esc(d.p2name)} 님</b> 각 100p급 PDF 2부와 궁합 심층 분석을 위 PDF 버튼에서 저장하실 수 있어요. 추가로 궁금한 점은 <b>당근 채팅으로 편하게 물어보세요.</b></p>
       `,
-      chip: '59,800원', chipInk: '#2c0d1a',
+      chip: '52,000원', chipInk: '#2c0d1a',
       accent: '#f5a0c2', accentLight: '#ffb8d2', labelColor: '#c9316b',
       accentSoft: '#fdeff5',
       bgFrom: '#2a1420', bgTo: '#44212f',
@@ -585,12 +585,12 @@
   const PLAN_BY_TIER = {
     'free': '무료 1차 맛보기 풀이 (0원)',
     '990': '990원 원포인트 체험 리포트',
-    '22800': '2027 신년운세 / 연애운 테마 (22,800원)',
-    '32800': '1인 고급종합 사주팔자 분석 (32,800원)',
-    '59800': '2인 고급 프리미엄 + 궁합 무료 (59,800원)'
+    '17000': '2027 신년운세 / 연애운 테마 (17,000원)',
+    '27000': '1인 고급종합 사주팔자 분석 (27,000원)',
+    '52000': '2인 고급 프리미엄 + 궁합 무료 (52,000원)'
   };
 
-  const TIER_ORDER = ['free', '990', '22800', '32800', '59800'];
+  const TIER_ORDER = ['free', '990', '17000', '27000', '52000'];
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -629,7 +629,7 @@
   function updateBankAmount() {
     const sel = document.getElementById('planSelect');
     const opt = sel.options[sel.selectedIndex];
-    const price = opt.getAttribute('data-price') || '32,800원';
+    const price = opt.getAttribute('data-price') || '27,000원';
     const free = isFreePlan(opt.value) || price.indexOf('0원') === 0;
     document.getElementById('bankIcon').textContent = free ? '🆓' : '💳';
     document.getElementById('bankTitle').textContent = free ? '무료 신청 안내' : '입금 안내';
@@ -664,7 +664,7 @@
     openDaangnChat(true);
   }
 
-  /* ---------- 카드 그리기 ---------- */
+  /* ---------- 카드 그리기 (판매자 생성기와 동일한 코드) ---------- */
   function wrapLines(ctx, text, maxWidth) {
     const paragraphs = String(text || '').split('\n');
     const lines = [];
@@ -850,11 +850,11 @@
     };
   }
 
-  // tier 파라미터가 없으면(예전 링크) PDF 유무로 추정: PDF 있으면 32,800원, 없으면 무료
+  // tier 파라미터가 없으면(예전 링크) PDF 유무로 추정: PDF 있으면 1인 고급종합, 없으면 무료
   function getTierKey(hash) {
     const t = hash.get('tier');
     if (t && TIERS[t]) return t;
-    return hash.get('pdf') ? '32800' : 'free';
+    return hash.get('pdf') ? '27000' : 'free';
   }
 
   function hasResultHash() {
@@ -878,7 +878,7 @@
 
     // 2인 상품이면 두 사람 정보 박스
     const peopleBox = document.getElementById('peopleBox');
-    const isTwo = d.tier === '59800';
+    const isTwo = d.tier === '52000';
     peopleBox.classList.toggle('hidden', !isTwo);
     if (isTwo) {
       document.getElementById('p1Name').textContent = d.name;
@@ -887,7 +887,7 @@
       document.getElementById('p2Birth').textContent = d.p2birth || '생년월일시 기준';
     }
 
-    // PDF 버튼: PDF가 있는 상품(22,800 / 32,800 / 59,800)만 노출
+    // PDF 버튼: PDF가 있는 상품(17,000 / 27,000 / 52,000)만 노출
     const link = document.getElementById('privatePdfLink');
     const row = document.getElementById('resultBtnRow');
     const note = document.getElementById('pdfFallbackNote');
