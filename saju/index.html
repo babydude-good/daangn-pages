@@ -195,17 +195,20 @@
     .teaser-sub { font-size:11.5px; font-weight:800; color:#a1978c; }
     .tf-label { display:block; font-size:12.5px; font-weight:800; margin:10px 0 6px; color:#4a423a; }
     .tf-label b { color:var(--accent-dark); }
-    .tf-row { display:flex; gap:8px; }
-    .tf-row input[type=date] {
-      flex:1; min-width:0; padding:11px 10px; border:1px solid #d9d1c7; border-radius:10px;
+    .tf-row { display:flex; gap:6px; }
+    .tf-row select {
+      flex:1; min-width:0; padding:11px 4px; border:1px solid #d9d1c7; border-radius:10px;
       font-size:14px; background:#fff; color:var(--ink); font-family:inherit;
+      -webkit-appearance:none; appearance:none; text-align:center; text-align-last:center;
     }
+    .tf-row select:invalid { color:#b3a99f; }
     .tf-cal { display:flex; gap:4px; background:#f3ede6; border-radius:10px; padding:3px; }
     .cal-pill {
       border:none; background:none; font-family:inherit; font-size:13px; font-weight:800;
       color:#8b8178; padding:8px 10px; border-radius:8px; cursor:pointer;
     }
     .cal-pill.selected { background:#fff; color:var(--accent-dark); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+    .tf-calnote { font-size:11.5px; color:#9c948c; line-height:1.4; }
     .tf-check { display:flex; align-items:center; gap:6px; font-size:12.5px; color:#6b635b; margin-top:8px; }
     .tf-check input { width:16px; height:16px; }
     .topic-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
@@ -321,11 +324,16 @@
         </div>
         <label class="tf-label">생년월일</label>
         <div class="tf-row">
-          <input type="date" id="teaserDate" min="1930-01-01" max="2014-12-31" aria-label="생년월일" />
-          <div class="tf-cal">
+          <select id="tYear" aria-label="출생 연도" onchange="onBirthChange()"><option value="">년</option></select>
+          <select id="tMonth" aria-label="출생 월" onchange="onBirthChange()"><option value="">월</option></select>
+          <select id="tDay" aria-label="출생 일" onchange="onBirthChange()"><option value="">일</option></select>
+        </div>
+        <div class="tf-row" style="margin-top:8px; align-items:center;">
+          <div class="tf-cal" style="flex:none;">
             <button type="button" class="cal-pill selected" data-cal="solar" onclick="pickCal(this)">양력</button>
             <button type="button" class="cal-pill" data-cal="lunar" onclick="pickCal(this)">음력</button>
           </div>
+          <span class="tf-calnote" id="calNote">양력 생일 그대로 넣으시면 돼요</span>
         </div>
         <label class="tf-check hidden" id="leapRow"><input type="checkbox" id="teaserLeap" /> 윤달(閏月)이에요</label>
 
@@ -726,12 +734,13 @@ var SAJU_CAL = (function () {
   function pillars(birth) {
     var sy = birth.y, sm = birth.m, sd = birth.d, note = '';
     if (birth.lunar) {
+      var info0 = lunarYearInfo(birth.y);
+      if (birth.leap && (!info0 || info0.leap !== birth.m)) {
+        note = '그 해에는 윤' + birth.m + '월이 없어 음력 ' + birth.m + '월로 계산했어요.';
+        birth = { y: birth.y, m: birth.m, d: birth.d, hour: birth.hour, lunar: true, leap: false };
+      }
       var conv = lunarToSolar(birth.y, birth.m, birth.d, !!birth.leap);
       if (!conv) return { ok: false, error: 'lunar_out_of_range' };
-      if (birth.leap) {
-        var info = lunarYearInfo(birth.y);
-        if (!info || info.leap !== birth.m) note = '그 해에는 윤' + birth.m + '월이 없어 음력 ' + birth.m + '월로 계산했어요.';
-      }
       sy = conv[0]; sm = conv[1]; sd = conv[2];
     }
     var hour = (birth.hour == null) ? 12 : birth.hour;
@@ -1670,6 +1679,9 @@ var SAJU_TEASER = (function () {
     if (el && el.classList) el.classList.add('selected');
     var leap = byId('leapRow');
     if (leap) leap.classList.toggle('hidden', TSTATE.cal !== 'lunar');
+    var note = byId('calNote');
+    if (note) note.textContent = TSTATE.cal === 'lunar' ? '음력 생일이면 음력으로 골라 주세요' : '양력 생일 그대로 넣으시면 돼요';
+    fillDays();
   }
 
   function pickTopic(el) {
@@ -1692,16 +1704,15 @@ var SAJU_TEASER = (function () {
   }
 
   function runTeaser(keepScroll) {
-    var inp = byId('teaserDate'), box = byId('teaserResultBox'), sec = byId('teaser-result');
+    var yEl = byId('tYear'), mEl = byId('tMonth'), dEl = byId('tDay');
+    var box = byId('teaserResultBox'), sec = byId('teaser-result');
     if (!box || !sec) return;
-    var v = (inp && inp.value) ? String(inp.value) : '';
-    var mm = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(v);
-    if (!mm) {
-      showTeaserError('생년월일을 먼저 골라 주세요. (예: 1992-03-30)');
+    if (!yEl || !mEl || !dEl || !yEl.value || !mEl.value || !dEl.value) {
+      showTeaserError('생년월일의 년·월·일을 모두 골라 주세요.');
       if (sec) sec.classList.add('hidden');
       return;
     }
-    var y = parseInt(mm[1], 10), mo = parseInt(mm[2], 10), da = parseInt(mm[3], 10);
+    var y = parseInt(yEl.value, 10), mo = parseInt(mEl.value, 10), da = parseInt(dEl.value, 10);
     var leapEl = byId('teaserLeap');
     var birth = { y: y, m: mo, d: da, hour: 12, lunar: TSTATE.cal === 'lunar', leap: !!(leapEl && leapEl.checked) };
     var data = SAJU_TEASER.build(birth, TSTATE.topic);
@@ -1878,8 +1889,43 @@ var SAJU_TEASER = (function () {
   }
 
   function initTeaser() {
+    var yEl = byId('tYear'), mEl = byId('tMonth'), dEl = byId('tDay');
+    if (yEl && yEl.options && yEl.options.length <= 1) {
+      var html = '<option value="">년</option>';
+      for (var y = 2014; y >= 1930; y--) html += '<option value="' + y + '">' + y + '년</option>';
+      yEl.innerHTML = html;
+    }
+    if (mEl && mEl.options && mEl.options.length <= 1) {
+      var mh = '<option value="">월</option>';
+      for (var m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + m + '월</option>';
+      mEl.innerHTML = mh;
+    }
+    fillDays();
     renderPreview('990');
   }
+
+  function daysInMonth(y, m, lunar, leap) {
+    if (lunar) {
+      var len = SAJU_CAL.lunarMonthLength(y, m, !!leap);
+      return len || 30;
+    }
+    var solar = [31, (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return solar[m - 1] || 31;
+  }
+
+  function fillDays() {
+    var dEl = byId('tDay'), yEl = byId('tYear'), mEl = byId('tMonth'), leapEl = byId('teaserLeap');
+    if (!dEl || !yEl || !mEl) return;
+    var y = parseInt(yEl.value, 10), m = parseInt(mEl.value, 10);
+    var n = (y && m) ? daysInMonth(y, m, TSTATE.cal === 'lunar', !!(leapEl && leapEl.checked)) : 31;
+    var keep = dEl.value;
+    var html = '<option value="">일</option>';
+    for (var d = 1; d <= n; d++) html += '<option value="' + d + '">' + d + '일</option>';
+    dEl.innerHTML = html;
+    if (keep && parseInt(keep, 10) <= n) dEl.value = keep;
+  }
+
+  function onBirthChange() { fillDays(); }
 
   window.addEventListener('DOMContentLoaded', function () { updateBankAmount(); openResultIfLinked(); initTeaser(); });
   window.addEventListener('hashchange', openResultIfLinked);
