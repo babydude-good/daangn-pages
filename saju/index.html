@@ -1059,10 +1059,10 @@ var SAJU_TEASER = (function () {
 
     var elemNote = '';
     if (missing.length) {
-      elemNote = '사주 여섯 글자에 ' + missing.map(function (m) { return m + '(' + C.EL_HANJA[m] + ')'; }).join(', ') +
-        '이 없습니다. 없는 기운은 타고난 것이 아니라 배워서 채우는 자리로 봅니다.';
+      elemNote = '사주 여섯 글자에 ' + missing.map(function (m) { return m + '(' + C.EL_HANJA[m] + ')'; }).join('·') +
+        '가 없습니다. 없는 기운은 타고난 것이 아니라 배워서 채우는 자리로 봅니다.';
     } else if (heavy.length) {
-      elemNote = heavy.map(function (h) { return h + '(' + C.EL_HANJA[h] + ') ' + cnt[h] + '개'; }).join(', ') +
+      elemNote = heavy.map(function (h) { return h + '(' + C.EL_HANJA[h] + ') ' + cnt[h] + '개'; }).join('·') +
         '로 많은 편입니다. 과유불급 — 그 기운이 과열되지 않게 조절하는 게 관건입니다.';
     } else {
       elemNote = '다섯 기운이 비교적 고르게 퍼져 있습니다. 크게 튀는 자리가 적은 편입니다.';
@@ -1748,7 +1748,7 @@ var SAJU_TEASER = (function () {
     h += '<div class="tr-head">';
     h += '  <span class="tr-kicker">2027 정미년(丁未年) · 무료 티저</span>';
     h += '  <div class="tr-title">생년월일만으로 계산한 2027년 흐름</div>';
-    h += '  <div class="tr-meta">' + d.solarText + (d.lunarText ? ' · ' + d.lunarText : '') + ' · ' + d.topicLabel + '(으)로 본 결과</div>';
+    h += '  <div class="tr-meta">' + d.solarText + (d.lunarText ? ' · ' + d.lunarText : '') + ' · ' + d.topicLabel + ' 기준으로 본 결과</div>';
     h += '</div>';
     if (d.note) h += '<div class="teaser-error" style="display:block;margin:0 0 12px;background:#fffbe9;border-color:#ffe6a3;color:#8a6100;">' + d.note + '</div>';
     h += '<div class="tr-pillars">' + pillars + '</div>';
