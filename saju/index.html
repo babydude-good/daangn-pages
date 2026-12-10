@@ -566,7 +566,7 @@
 </div>
 
 <div class="sticky-bottom" id="stickyBar">
-  <button onclick="document.getElementById('teaserCard').scrollIntoView({behavior:'smooth', block:'center'})">내 2027 무료 티저 보기 (10초)</button>
+  <button id="stickyBtn" onclick="goTeaser()">내 2027 무료 티저 보기 (10초)</button>
 </div>
 
 <!-- 당근 앱 자동 연결 실패 시 안내 -->
@@ -1727,6 +1727,7 @@ var SAJU_TEASER = (function () {
     TLAST = data;
     box.innerHTML = renderTeaser(data);
     sec.classList.remove('hidden');
+    setSticky('chat');
     if (!keepScroll) {
       try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, 0); }
     }
@@ -1799,10 +1800,30 @@ var SAJU_TEASER = (function () {
     openDaangnChat(true);
   }
 
+  function goTeaser() {
+    var card = byId('teaserCard');
+    if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } catch (e) {} }
+    window.scrollTo(0, 0);
+  }
+
+  /* 하단 고정 버튼: 티저를 보기 전에는 '티저 보기', 본 뒤에는 '채팅으로 무료 풀이' */
+  function setSticky(mode) {
+    var btn = byId('stickyBtn');
+    if (!btn) return;
+    if (mode === 'chat') {
+      btn.textContent = '이 정보로 3~4줄 무료 풀이 받기 💬';
+      btn.onclick = sendTeaserToChat;
+    } else {
+      btn.textContent = '내 2027 무료 티저 보기 (10초)';
+      btn.onclick = goTeaser;
+    }
+  }
+
   function resetTeaser() {
     var sec = byId('teaser-result');
     if (sec) sec.classList.add('hidden');
     TLAST = null;
+    setSticky('teaser');
     var card = byId('teaserCard');
     if (card) { try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
   }
